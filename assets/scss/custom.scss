@@ -1,0 +1,82 @@
+/* 1. 首页文章列表：改为精致的“左文右图”紧凑卡片，避免小图拉伸模糊与竖图/架构图裁剪 */
+.article-list:not(.article-list--compact):not(.article-list--tile) article {
+    .article-header {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: var(--card-padding);
+    }
+
+    .article-details {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .article-image {
+        flex: 0 0 180px;
+        height: 135px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--body-background);
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .article-header {
+            gap: 12px;
+        }
+
+        .article-image {
+            flex: 0 0 112px;
+            height: 84px;
+            border-radius: 8px;
+        }
+    }
+}
+
+/* 2. 文章详情页：隐藏顶部与正文首图重复且被裁成横幅的封面图 */
+.article-page .main-article .article-header .article-image {
+    display: none;
+}
+
+/* 3. 正文图片：不强行放大拉伸，居中显示并加柔和圆角 */
+.article-page .main-article .article-content img {
+    display: block;
+    margin: 1.2em auto;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* 4. 归档页等紧凑列表缩略图：避免小图被裁切过狠 */
+.article-list--compact article .article-image {
+    background: var(--body-background);
+    border-radius: 6px;
+
+    img {
+        object-fit: contain;
+    }
+}
