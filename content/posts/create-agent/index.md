@@ -3,6 +3,7 @@ title: "Create Agent"
 date: 2026-04-23T22:24:08+08:00
 categories: ["大模型"]
 tags: ["LangChain", "Deep Agents"]
+image: "inject_state_diagram.png"
 ---
 
 1. 代理基础架构：ReAct 循环

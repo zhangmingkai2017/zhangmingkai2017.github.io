@@ -2,7 +2,7 @@ baseURL = "https://mingkai.top/"
 locale = "zh-CN"
 defaultContentLanguage = "zh"
 title = "Mingkai's Blog"
-theme = "PaperMod"
+theme = "hugo-theme-stack"
 disablePathToLower = true
 hasCJKLanguage = true
 enableRobotsTXT = true
@@ -13,19 +13,11 @@ enableRobotsTXT = true
 [permalinks]
   posts = "/:year/:month/:day/:contentbasename/"
 
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
-
 [taxonomies]
   category = "categories"
   tag = "tags"
 
 [markup]
-  [markup.highlight]
-    noClasses = false
-    lineNos = true
-    lineNumbersInTable = false
-    guessSyntax = true
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
@@ -35,57 +27,106 @@ enableRobotsTXT = true
         [markup.goldmark.extensions.passthrough.delimiters]
           block = [['\[', '\]'], ['$$', '$$']]
           inline = [['\(', '\)'], ['$', '$']]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNoStart = 1
+    lineNos = true
+    lineNumbersInTable = true
+    tabWidth = 4
 
 [params]
-  env = "production"
-  title = "Mingkai's Blog"
-  description = "记录生活, 工作总结"
-  author = "Michael Zhang"
-  defaultTheme = "auto"
-  ShowReadingTime = true
-  ShowWordCount = true
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowToc = true
-  TocOpen = false
-  ShowRssButtonInSectionTermList = true
-  UseHugoToc = true
-  DateFormat = "2006-01-02"
-  disableSpecial1stPost = false
+  mainSections = ["posts"]
+  rssFullContent = true
 
-  [params.homeInfoParams]
-    Title = "Mingkai's Blog"
-    Content = "记录生活，工作总结"
+  [params.footer]
+    since = 2013
+    customText = "Mingkai's Blog"
 
-  [params.fuseOpts]
-    isCaseSensitive = false
-    shouldSort = true
-    location = 0
-    distance = 1000
-    threshold = 0.4
-    minMatchCharLength = 0
-    limit = 10
-    keys = ["title", "permalink", "summary", "content"]
+  [params.dateFormat]
+    published = "2006-01-02"
+    lastUpdated = "2006-01-02"
+
+  [params.sidebar]
+    emoji = "✍️"
+    subtitle = "记录生活，工作总结"
+    compact = false
+
+  [params.article]
+    headingAnchor = false
+    math = false
+    toc = true
+    readingTime = true
+
+    [params.article.list]
+      showTags = true
+
+    [params.article.license]
+      enabled = false
+
+  [params.widgets]
+    homepage = [
+      { type = "search" },
+      { type = "archives", params = { limit = 6 } },
+      { type = "categories", params = { limit = 12 } },
+      { type = "tag-cloud", params = { limit = 20 } },
+    ]
+    page = [
+      { type = "toc" },
+    ]
+
+  [params.colorScheme]
+    toggle = true
+    default = "auto"
+
+  [params.imageProcessing]
+    autoOrient = true
+    [params.imageProcessing.content]
+      widths = [800, 1600, 2400]
+      enabled = true
+    [params.imageProcessing.thumbnail]
+      enabled = true
+
+  [params.comments]
+    enabled = false
 
 [menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "首页"
+    url = "/"
+    weight = 10
+    [menu.main.params]
+      icon = "home"
   [[menu.main]]
     identifier = "archives"
     name = "归档"
     url = "/archives/"
-    weight = 10
-  [[menu.main]]
-    identifier = "categories"
-    name = "分类"
-    url = "/categories/"
     weight = 20
-  [[menu.main]]
-    identifier = "tags"
-    name = "标签"
-    url = "/tags/"
-    weight = 30
+    [menu.main.params]
+      icon = "archives"
   [[menu.main]]
     identifier = "search"
     name = "搜索"
     url = "/search/"
+    weight = 30
+    [menu.main.params]
+      icon = "search"
+  [[menu.main]]
+    identifier = "rss"
+    name = "RSS"
+    url = "/index.xml"
     weight = 40
+    [menu.main.params]
+      icon = "rss"
+  [[menu.social]]
+    identifier = "github"
+    name = "GitHub"
+    url = "https://github.com/zhangmingkai2017"
+    [menu.social.params]
+      icon = "brand-github"

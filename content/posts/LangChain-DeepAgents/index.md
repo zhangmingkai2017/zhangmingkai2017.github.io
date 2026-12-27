@@ -3,6 +3,7 @@ title: "Deep Agents"
 date: 2026-04-19T22:20:57+08:00
 categories: ["大模型"]
 tags: ["LangChain", "Deep Agents", "LLM"]
+image: "deepagents.png"
 ---
 
 今天学习了 LangChain Academy 上关于[Deep Agents](https://academy.langchain.com/courses/take/deep-agents-with-langgraph/) 中的内容。

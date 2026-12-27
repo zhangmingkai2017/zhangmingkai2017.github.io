@@ -16,6 +16,15 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Setup Dart Sass
+        env:
+          DART_SASS_VERSION: 1.108.2
+        run: |
+          curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -C "${RUNNER_TEMP}" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          rm "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          echo "${RUNNER_TEMP}/dart-sass" >> "${GITHUB_PATH}"
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
