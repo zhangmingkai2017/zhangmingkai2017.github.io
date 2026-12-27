@@ -29,6 +29,6 @@
     "hexo-renderer-markdown-it": "^6.1.0",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-theme-butterfly": "^5.5.4",
-    "katex": "^0.16.45"
+    "katex": "^0.19.1"
   }
 }
