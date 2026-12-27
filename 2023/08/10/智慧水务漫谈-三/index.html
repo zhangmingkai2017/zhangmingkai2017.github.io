@@ -1,220 +1,39 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>智慧水务漫谈（三） | Mingkai's Blog</title><meta name="author" content="Michael Zhang"><meta name="copyright" content="Michael Zhang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="谈谈智慧水务的数据传输与物联网通信协议。 智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。 关于物联网的通信协议，这篇文章讲得比较清楚。 按网络四层协议分类，NB-IoT，LORA，WIFI，蓝牙，zigbee，4G，这几个都需要芯片模组支持（硬件支持），都属于物理层协议。而MQTT，COAP，HTTP，这些需要开发服务器，或者对接云平台厂商（软件支持），">
-<meta property="og:type" content="article">
-<meta property="og:title" content="智慧水务漫谈（三）">
-<meta property="og:url" content="https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/index.html">
-<meta property="og:site_name" content="Mingkai&#39;s Blog">
-<meta property="og:description" content="谈谈智慧水务的数据传输与物联网通信协议。 智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。 关于物联网的通信协议，这篇文章讲得比较清楚。 按网络四层协议分类，NB-IoT，LORA，WIFI，蓝牙，zigbee，4G，这几个都需要芯片模组支持（硬件支持），都属于物理层协议。而MQTT，COAP，HTTP，这些需要开发服务器，或者对接云平台厂商（软件支持），">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://mingkai.top/img/butterfly-icon.png">
-<meta property="article:published_time" content="2023-08-10T22:23:35.000Z">
-<meta property="article:modified_time" content="2026-12-27T11:28:30.405Z">
-<meta property="article:author" content="Michael Zhang">
-<meta property="article:tag" content="数据中台">
-<meta property="article:tag" content="物联网">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://mingkai.top/img/butterfly-icon.png"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "智慧水务漫谈（三）",
-  "url": "https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/",
-  "image": "https://mingkai.top/img/butterfly-icon.png",
-  "datePublished": "2023-08-10T22:23:35.000Z",
-  "dateModified": "2026-12-27T11:28:30.405Z",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Michael Zhang",
-      "url": "https://mingkai.top"
-    }
-  ]
-}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        try {
-          const data = { value }
+<!doctype html><html lang=zh-CN dir=ltr><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="谈谈智慧水务的数据传输与物联网通信协议。\n智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。\n关于物联网的通信协议，这篇文章讲得比较清楚。\n"><title>智慧水务漫谈（三）</title><link rel=canonical href=https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href=/scss/style.min.f0aee25b4d624cfdbdf7d95c6ba3ffb3cdee67a684cd630fc601f215d71f268f.css><meta property='og:title' content="智慧水务漫谈（三）"><meta property='og:description' content="谈谈智慧水务的数据传输与物联网通信协议。\n智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。\n关于物联网的通信协议，这篇文章讲得比较清楚。\n"><meta property='og:url' content='https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/'><meta property='og:site_name' content="Mingkai's Blog"><meta property='og:type' content='article'><meta property='article:section' content='Posts'><meta property='article:tag' content='数据中台'><meta property='article:tag' content='物联网'><meta property='article:published_time' content='2023-08-10T22:23:35+08:00'><meta property='article:modified_time' content='2023-08-10T22:23:35+08:00'><meta property='og:image' content='https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png'><meta name=twitter:title content="智慧水务漫谈（三）"><meta name=twitter:description content="谈谈智慧水务的数据传输与物联网通信协议。\n智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。\n关于物联网的通信协议，这篇文章讲得比较清楚。\n"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content='https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png'></head><body class=article-page><script>(function(){const e="StackColorScheme";localStorage.getItem(e)||localStorage.setItem(e,"auto")})()</script><script>(function(){const t="StackColorScheme",e=localStorage.getItem(t),n=window.matchMedia("(prefers-color-scheme: dark)").matches===!0;e=="dark"||e==="auto"&&n?document.documentElement.dataset.scheme="dark":document.documentElement.dataset.scheme="light"})()</script><div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky"><button class="hamburger hamburger--spin" type=button id=toggle-menu aria-label=切换菜单>
+<span class=hamburger-box><span class=hamburger-inner></span></span></button><header><div class=site-meta><h1 class=site-name><a href=/>Mingkai's Blog</a></h1><h2 class=site-description>记录生活，工作总结</h2></div></header><ol class=menu-social><li><a href=https://github.com/zhangmingkai2017 title=GitHub rel=me><svg class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3.0 00-6.2.0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li></ol><ol class=menu id=main-menu><li><a href=/><svg class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><polyline points="5 12 3 12 12 3 21 12 19 12"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+<span>首页</span></a></li><li><a href=/archives/><svg class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="3" y="4" width="18" height="4" rx="2"/><path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+<span>归档</span></a></li><li><a href=/search/><svg class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+<span>搜索</span></a></li><li><a href=/index.xml><svg class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="5" cy="19" r="1"/><path d="M4 4a16 16 0 0116 16"/><path d="M4 11a9 9 0 019 9"/></svg>
+<span>RSS</span></a></li><li class=menu-bottom-section><ol class=menu><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<span>暗色模式</span></li></ol></li></ol></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/><img alt="Featured image of post 智慧水务漫谈（三）" height=367 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png srcset="/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_efe71008748e1eca.png 800w, /2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png 1219w" width=1219></a></div><div class=article-details><header class=article-category><a href=/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/ style=background-color:#beefbe;color:#0f3d0f>智慧水务</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/>智慧水务漫谈（三）</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-10T22:23:35+08:00>2023-08-10</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 2 分钟</time></div></footer></div></header><section class=article-content><p>谈谈智慧水务的数据传输与物联网通信协议。</p><p>智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。</p><p>关于物联网的通信协议，<a class=link href=https://blog.csdn.net/feiyanaffection/article/details/124479550 target=_blank rel=noopener>这篇文章</a>讲得比较清楚。</p><p>按网络四层协议分类，NB-IoT，LORA，WIFI，蓝牙，zigbee，4G，这几个都需要芯片模组支持（硬件支持），都属于物理层协议。而MQTT，COAP，HTTP，这些需要开发服务器，或者对接云平台厂商（软件支持），属于应用层协议。</p><p>按是否需要网关来分类，NB-IoT，4G（芯片可以直接连上移动，联通，电信运营商）属于直连，LORA，WIFI，zigbee（不能直接连上电信运营商，需要通过一个网关中转才能连上电信运营商）属于网关代理。蓝牙比较特别，是两个蓝牙设备之间互联</p><p>NB-IoT 低功耗，传输小数据，传输速度底，芯片模组和套餐便宜；4G 传输速度快和可以传输大的数据，但是功耗高，价格贵；
+wifi 功耗高，传输数据快，一个路由只能加入较少设备；zigbee 功耗低，传输数据慢，可以中继，一个zigbee网关可以加入成千上万的zigbee设备。</p><p>网络层传输协议包括TCP和UDP。TCP是一种面向连接、可靠的、基于字节流的传输层通信协议。UDP是用户数据报协议，支持一个无连接的传输协议，UDP更适合对功率小、可靠性要求不高的场合</p><p>应用层协议常用有MQTT和CoAP协议。mqtt 消息队里遥感勘测传输（MQ Telemetry Transport，简称MQTT）是一个基于TCP协议、发布/订阅模式的应用层传输协议。MQTT协议是轻量、简单、开放和易于实现的，这些特点使它适用范围非常广泛。CoAP 是一个基于 REST 模型的网络传输协议。主要用于轻量级 M2M 通信。由于物联网中的很多设备都是资源受限型的，即只有少量的内存空间和有限的计算能力，所以传统的 HTTP 协议应用在物联网上就显得过于庞大而不适用，CoAP 应运而生。就用户可见性而言，CoAP 模拟了 HTTP 协议，并从这个角度来看，读数传感器数据本质上是像做一个 HTTP 请求。</p><p><img class=gallery-image data-flex-basis=797px data-flex-grow=332 height=367 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png srcset="/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_efe71008748e1eca.png 800w, /2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png 1219w" width=1219></p></section><footer class="article-meta article-footer"><section class=article-tags><a href=/tags/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%8F%B0/>数据中台</a>
+<a href=/tags/%E7%89%A9%E8%81%94%E7%BD%91/>物联网</a></section></footer></article><footer class=site-footer><section class=copyright>&copy;
+2013 -
+2026 Mingkai's Blog</section><section class=powerby>Mingkai's Blog<br>使用 <a href=https://gohugo.io/ target=_blank rel=noopener>Hugo</a> 构建<br>主题 <b><a href=https://github.com/CaiJimmy/hugo-theme-stack target=_blank rel=noopener data-version=4.0.4>Stack</a></b> 由 <a href=https://jimmycai.com target=_blank rel=noopener>Jimmy</a> 设计</section></footer><script type=module>
+    import gallery from '\/ts\/gallery.js';
 
-          if (ttl != null) {
-            data.expiry = Date.now() + ttl * 86400000
-          }
-
-          localStorage.setItem(key, JSON.stringify(data))
-        } catch (e) {
-          console.error(e)
-        }
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
-
-        try {
-          const data = JSON.parse(itemStr)
-
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
-          }
-
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
-        }
-      }
-    }
-
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
     
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
     }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
-    buttonText: '加载更多',
-    errorText: '画廊加载失败'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '智慧水务漫谈（三）',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'post'
-}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Mingkai's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">智慧水务漫谈（三）</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"></div></nav><div id="post-info"><h1 class="post-title">智慧水务漫谈（三）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2023-08-10T22:23:35.000Z" title="发表于 2023-08-10 22:23:35">2023-08-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T11:28:30.405Z" title="更新于 2026-12-27 11:28:30">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/">智慧水务</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>谈谈智慧水务的数据传输与物联网通信协议。</p>
-<p>智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。</p>
-<p>关于物联网的通信协议，<a target="_blank" rel="noopener" href="https://blog.csdn.net/feiyanaffection/article/details/124479550">这篇文章</a>讲得比较清楚。</p>
-<p>按网络四层协议分类，NB-IoT，LORA，WIFI，蓝牙，zigbee，4G，这几个都需要芯片模组支持（硬件支持），都属于物理层协议。而MQTT，COAP，HTTP，这些需要开发服务器，或者对接云平台厂商（软件支持），属于应用层协议。</p>
-<p>按是否需要网关来分类，NB-IoT，4G（芯片可以直接连上移动，联通，电信运营商）属于直连，LORA，WIFI，zigbee（不能直接连上电信运营商，需要通过一个网关中转才能连上电信运营商）属于网关代理。蓝牙比较特别，是两个蓝牙设备之间互联</p>
-<p>NB-IoT 低功耗，传输小数据，传输速度底，芯片模组和套餐便宜；4G 传输速度快和可以传输大的数据，但是功耗高，价格贵；<br>
-wifi 功耗高，传输数据快，一个路由只能加入较少设备；zigbee 功耗低，传输数据慢，可以中继，一个zigbee网关可以加入成千上万的zigbee设备。</p>
-<p>网络层传输协议包括TCP和UDP。TCP是一种面向连接、可靠的、基于字节流的传输层通信协议。UDP是用户数据报协议，支持一个无连接的传输协议，UDP更适合对功率小、可靠性要求不高的场合</p>
-<p>应用层协议常用有MQTT和CoAP协议。mqtt 消息队里遥感勘测传输（MQ Telemetry Transport，简称MQTT）是一个基于TCP协议、发布/订阅模式的应用层传输协议。MQTT协议是轻量、简单、开放和易于实现的，这些特点使它适用范围非常广泛。CoAP 是一个基于 REST 模型的网络传输协议。主要用于轻量级 M2M 通信。由于物联网中的很多设备都是资源受限型的，即只有少量的内存空间和有限的计算能力，所以传统的 HTTP 协议应用在物联网上就显得过于庞大而不适用，CoAP 应运而生。就用户可见性而言，CoAP 模拟了 HTTP 协议，并从这个角度来看，读数传感器数据本质上是像做一个 HTTP 请求。</p>
-<p><img src="%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.png" alt=""></p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://mingkai.top">Michael Zhang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/">https://mingkai.top/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://mingkai.top" target="_blank">Mingkai's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%8F%B0/">数据中台</a><a class="post-meta__tags" href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">物联网</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2023/08/12/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86monod%E6%96%B9%E7%A8%8B/" title="污水处理monod方程"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">污水处理monod方程</div></div><div class="info-2"><div class="info-item-1">Monod 方程 此方程是20世纪40年代初J. Monod研究了利用单纯基质培养纯菌种后提出的。Monod方程类似于以酶促反应为基础的米-门关系式。 μ=μmax⁡SKs+S\mu=\frac{\mu_{\max } S}{K_s+S} μ=Ks​+Sμmax​S​ 式中， μ\muμ——微生物比增长速度，d−1\rm d^{-1}d−1，即单位微生物量的增长速度dX/dtX\displaystyle\frac{d X / d t}{X}XdX/dt​，XXX为微生物浓度； μmax⁡\mu_{\max}μmax​ ——在饱和浓度中微生物的最大比增长速度，d−1\rm d^{-1}d−1 ； KSK_SKS​ ——饱和常数，其值为 μ=μmax⁡2\displaystyle\mu=\frac{\mu_{\max}}{2}μ=2μmax​​ 时的基质浓度， mg/L\rm mg/Lmg/L； SSS ——基质浓度，mg/L\rm mg/Lmg/L。 由 dX/dtX=−Y0dS/dtXμ=dX/dtX−dS/dtX=Us=v\begin{gathered}     \frac{d...</div></div></div></a><a class="pagination-related" href="/2023/08/05/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%BA%8C%EF%BC%89/" title="智慧水务漫谈（二）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">智慧水务漫谈（二）</div></div><div class="info-2"><div class="info-item-1">谈谈智慧水务的“监测”部分。 “智慧水务”大的框架脱胎于物联网，而物联网的基本架构，包括“感知层”-“网络层”-(“平台层”)-“应用层”三层或四层架构体系。 “感知层”是物联网的基础，也是智慧水务的基础。 智慧水务中监测设备的选择与监测对象，监测目的密切相关。 在污水厂的智慧水务应用中，常见的有进水端、出水端的流量、COD、氨氮、总氮、总磷、SS的在线监测。这些监测一般基于国标方法，尤其是出水端的数据上传环保局作为监管依据。中间过程中，需要监测厌氧池OPR、缺氧池硝氮、好氧池溶解氧、污泥浓度、内回流流量、外回流流量、剩余污泥排放量、剩余污泥浓度，以及鼓风机电耗、PAC和乙酸钠的投加量等。这些一般基于光谱法、电极法等，能够获得实时数据。 在排水管网的智慧水务应用中，一般要监测关键点位的流量、液位，工业园区的排口要监测电导率、COD、硝氮等水质指标，以及泵站的液位、泵的运行状态等等。 水环境监测中，要监测地表水的常规指标，如COD、氨氮、总磷、总氮，在考核断面设置国标法的监测设备，在一些关键排口可以布置一些基于光谱法或电极法的快速免试剂监测设备。 但现在在智慧水务中，“感知层”或者...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Michael Zhang</div><div class="author-info-description">记录生活, 工作总结</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">60</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">95</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">12</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>关注我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">记录生活，工作总结</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/23/create-agent/" title="Create Agent">Create Agent</a><time datetime="2026-04-23T22:24:08.000Z" title="发表于 2026-04-23 22:24:08">2026-04-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/19/%E6%97%A9%E5%B8%82/" title="早市">早市</a><time datetime="2026-04-19T22:31:46.000Z" title="发表于 2026-04-19 22:31:46">2026-04-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/19/LangChain-DeepAgents/" title="Deep Agents">Deep Agents</a><time datetime="2026-04-19T22:20:57.000Z" title="发表于 2026-04-19 22:20:57">2026-04-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/18/%E6%96%87%E5%8C%96%E7%94%9F%E6%B4%BB%E5%B9%BF%E5%9C%BA/" title="社区文化广场">社区文化广场</a><time datetime="2026-04-18T20:59:28.000Z" title="发表于 2026-04-18 20:59:28">2026-04-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/14/%E4%B8%8A%E6%B5%B7%E7%8E%AF%E5%8D%9A%E4%BC%9A/" title="上海环博会">上海环博会</a><time datetime="2026-04-14T22:01:17.000Z" title="发表于 2026-04-14 22:01:17">2026-04-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Michael Zhang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+</script></main></div><script type=text/javascript src=/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js defer></script></body></html>

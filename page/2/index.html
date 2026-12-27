@@ -1,276 +1,113 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Mingkai's Blog</title><meta name="author" content="Michael Zhang"><meta name="copyright" content="Michael Zhang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="记录生活, 工作总结">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mingkai&#39;s Blog">
-<meta property="og:url" content="https://mingkai.top/page/2/index.html">
-<meta property="og:site_name" content="Mingkai&#39;s Blog">
-<meta property="og:description" content="记录生活, 工作总结">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://mingkai.top/img/butterfly-icon.png">
-<meta property="article:author" content="Michael Zhang">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://mingkai.top/img/butterfly-icon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://mingkai.top/page/2/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        try {
-          const data = { value }
-
-          if (ttl != null) {
-            data.expiry = Date.now() + ttl * 86400000
-          }
-
-          localStorage.setItem(key, JSON.stringify(data))
-        } catch (e) {
-          console.error(e)
-        }
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
-
-        try {
-          const data = JSON.parse(itemStr)
-
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
-          }
-
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
-        }
-      }
-    }
-
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
-    buttonText: '加载更多',
-    errorText: '画廊加载失败'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Mingkai\'s Blog',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div class="page" id="body-wrap"><header class="full_page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Mingkai's Blog</span></a></span><div id="menus"></div></nav><div id="site-info"><h1 id="site-title">Mingkai's Blog</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/09/10/%E7%BB%93%E5%A9%9A%E4%B8%80%E5%91%A8%E5%B9%B4/" title="结婚一周年">结婚一周年</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-09-10T22:01:49.000Z" title="发表于 2023-09-10 22:01:49">2023-09-10</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/">碎碎念</a></span></div><div class="content">23年9月9日，结婚一周年纪念日。 9月9日领证，寓意着长长久久。 一年时间，老婆有了，孩子也有了，人生也基本圆满了。 订了一个网红款的黑天鹅蛋糕，煎了点牛排，弄了一个简单的烛光晚餐。 带着宝宝也一块拍了照片。 希望以后都能顺顺利利，一切都好。  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/08/19/%E9%95%BF%E6%B2%99%E5%87%BA%E5%B7%AE/" title="长沙出差">长沙出差</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-08-19T22:11:20.000Z" title="发表于 2023-08-19 22:11:20">2023-08-19</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%97%85%E9%80%94%E9%9A%8F%E6%83%B3/">旅途随想</a></span></div><div class="content">最近一周都在长沙出差。 每天忙碌，都没有好好转转。 就周二晚上上和业主几个人一块去湘江边吃了小龙虾，感受了长沙的热闹与繁华。 然后周三开始就开始项目调试，同时还要写另外几个项目的方案。 同时还有其他几个项目要推进，要写材料、出方案、改算法。 每天基本上一个会接一个会，一个文档接一个文档，然后这边调试还得不断调整算法，分析问题。 生活就是这么忙忙碌碌。 等到周五晚上，在厂里憋了几天，和同事一块去这边大悦城吃了个饭，顺道逛了逛湘江夜景，还是很漂亮的。  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/08/13/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86Lawrence-McCarty%E6%96%B9%E7%A8%8B/" title="污水处理Lawrence-McCarty方程">污水处理Lawrence-McCarty方程</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-08-13T10:40:14.000Z" title="发表于 2023-08-13 10:40:14">2023-08-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86/">污水处理</a></span></div><div class="content">Lawrence-McCarty 模型 公式 Lawrence-McCarty模型的两个基本方程式如下。 1θc=YUs−Kd\frac{1}{\theta_c} = Y U_s - K_d θc​1​=YUs​−Kd​ Us=v=vmaxSeKs+SeU_s = v = \frac{v_{max} S_e}{K_s + S_e}  Us​=v=Ks​+Se​vmax​Se​​ 并由此可导出下面两个方程。后者的突出之点是强调了细胞平均停留时间θc\theta_cθc​这一参数的重要性及其在设计、运行中的意义。 Se=Ks(1+Kdθc)θc(Yvmax−Kd)−1S_e = \frac{K_s (1 + K_d \theta_c)}{\theta_c (Y v_{max} - K_d) - 1} Se​=θc​(Yvmax​−Kd​)−1Ks​(1+Kd​θc​)​ X=θcθ⋅Y(S0−Se)1+KdθcX = \frac{\theta_c}{\theta} \cdot \dfrac{Y (S_0 - S_e)}{1 + K_d \theta_c} X=θθc​​⋅1+Kd​θ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/08/12/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86monod%E6%96%B9%E7%A8%8B/" title="污水处理monod方程">污水处理monod方程</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-08-12T11:03:56.000Z" title="发表于 2023-08-12 11:03:56">2023-08-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86/">污水处理</a></span></div><div class="content">Monod 方程 此方程是20世纪40年代初J. Monod研究了利用单纯基质培养纯菌种后提出的。Monod方程类似于以酶促反应为基础的米-门关系式。 μ=μmax⁡SKs+S\mu=\frac{\mu_{\max } S}{K_s+S} μ=Ks​+Sμmax​S​ 式中， μ\muμ——微生物比增长速度，d−1\rm d^{-1}d−1，即单位微生物量的增长速度dX/dtX\displaystyle\frac{d X / d t}{X}XdX/dt​，XXX为微生物浓度； μmax⁡\mu_{\max}μmax​ ——在饱和浓度中微生物的最大比增长速度，d−1\rm d^{-1}d−1 ； KSK_SKS​ ——饱和常数，其值为 μ=μmax⁡2\displaystyle\mu=\frac{\mu_{\max}}{2}μ=2μmax​​ 时的基质浓度， mg/L\rm mg/Lmg/L； SSS ——基质浓度，mg/L\rm mg/Lmg/L。 由 dX/dtX=−Y0dS/dtXμ=dX/dtX−dS/dtX=Us=v\begin{gathered}     \frac{d...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/" title="智慧水务漫谈（三）">智慧水务漫谈（三）</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-08-10T22:23:35.000Z" title="发表于 2023-08-10 22:23:35">2023-08-10</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/">智慧水务</a></span></div><div class="content">谈谈智慧水务的数据传输与物联网通信协议。 智慧水务的监测系统构建完成以后，相当于完成了物联网体系的“感知层”，上面是传输层和平台层。 关于物联网的通信协议，这篇文章讲得比较清楚。 按网络四层协议分类，NB-IoT，LORA，WIFI，蓝牙，zigbee，4G，这几个都需要芯片模组支持（硬件支持），都属于物理层协议。而MQTT，COAP，HTTP，这些需要开发服务器，或者对接云平台厂商（软件支持），属于应用层协议。 按是否需要网关来分类，NB-IoT，4G（芯片可以直接连上移动，联通，电信运营商）属于直连，LORA，WIFI，zigbee（不能直接连上电信运营商，需要通过一个网关中转才能连上电信运营商）属于网关代理。蓝牙比较特别，是两个蓝牙设备之间互联 NB-IoT 低功耗，传输小数据，传输速度底，芯片模组和套餐便宜；4G 传输速度快和可以传输大的数据，但是功耗高，价格贵； wifi 功耗高，传输数据快，一个路由只能加入较少设备；zigbee 功耗低，传输数据慢，可以中继，一个zigbee网关可以加入成千上万的zigbee设备。 网络层传输协议包括TCP和UDP。TCP是一种面向连...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/08/05/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%BA%8C%EF%BC%89/" title="智慧水务漫谈（二）">智慧水务漫谈（二）</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-08-05T07:39:26.000Z" title="发表于 2023-08-05 07:39:26">2023-08-05</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/">智慧水务</a></span></div><div class="content">谈谈智慧水务的“监测”部分。 “智慧水务”大的框架脱胎于物联网，而物联网的基本架构，包括“感知层”-“网络层”-(“平台层”)-“应用层”三层或四层架构体系。 “感知层”是物联网的基础，也是智慧水务的基础。 智慧水务中监测设备的选择与监测对象，监测目的密切相关。 在污水厂的智慧水务应用中，常见的有进水端、出水端的流量、COD、氨氮、总氮、总磷、SS的在线监测。这些监测一般基于国标方法，尤其是出水端的数据上传环保局作为监管依据。中间过程中，需要监测厌氧池OPR、缺氧池硝氮、好氧池溶解氧、污泥浓度、内回流流量、外回流流量、剩余污泥排放量、剩余污泥浓度，以及鼓风机电耗、PAC和乙酸钠的投加量等。这些一般基于光谱法、电极法等，能够获得实时数据。 在排水管网的智慧水务应用中，一般要监测关键点位的流量、液位，工业园区的排口要监测电导率、COD、硝氮等水质指标，以及泵站的液位、泵的运行状态等等。 水环境监测中，要监测地表水的常规指标，如COD、氨氮、总磷、总氮，在考核断面设置国标法的监测设备，在一些关键排口可以布置一些基于光谱法或电极法的快速免试剂监测设备。 但现在在智慧水务中，“感知层”或者...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/08/01/%E5%8C%97%E4%BA%AC%E5%A4%A7%E9%9B%A8/" title="北京大雨">北京大雨</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-08-01T12:54:16.000Z" title="发表于 2023-08-01 12:54:16">2023-08-01</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%B5%81%E6%B0%B4%E8%B4%A6/">流水账</a></span></div><div class="content">北京近几日大雨，看天气预报，雨量已经超过了历史极值。 抖音上看到，房山，门头沟都淹了好多地方。 洪水冲着车子漂走，山洪夹着泥浆一泻而下。 周日从成都回北京，出来地铁口，路上的积水都好深，一脚下去，整个都泡在水里，鞋子全都湿了。 大自然的力量太大了。在这种力量下，才知道人类是多么渺小和脆弱。  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/" title="智慧水务漫谈（一）">智慧水务漫谈（一）</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-07-31T22:16:31.000Z" title="发表于 2023-07-31 22:16:31">2023-07-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/">智慧水务</a></span></div><div class="content">从17年博士毕业到现在，工作了五六年时间，现在从事的算是和“智慧水务”相关的工作。 现在智慧水务也很热门，好像出来门，导出都在谈“智慧” 可是智慧水务究竟是什么，又包括哪些内容，每个人都自己的理解和看法。 我也总结总结自己读博士和工作期间的经验，写写“智慧水务”。 智慧水务， 从名字上看，就是将信息化、自动化这些，以及现在比较热的物联网、大数据、人工智能，应用在传统水务行业，用以解决水务中实际运行中的问题，提升管理水平。 从应用对象上来说，智慧水务包括了给水、排水、污水处理厂、水环境等等所有涉水的相关领域。从技术链条上讲，又包括监测-数据传输存储-模拟-预测预警-决策-部署等等方面。这些不同的维度又相互交叉，形成一个立体的组合。 智慧水务和数字孪生一般会联系在一起，但数字孪生的基础，还是要先把监测系统建立起来，以及还需要对系统建模支持。通过模拟分析，得到最优的调控策略或者运行方式。 智慧水务最终需要有一个展示的平台，这就是部署。这其中需要用到的又包括Arcgis, BIM, 服务器前后端开发等等技术栈。 后续将技术链条上的每一环都分开谈谈。  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/07/31/%E5%AE%9D%E5%AE%9D%E6%BB%A1%E6%9C%88%E7%85%A7/" title="宝宝满月照">宝宝满月照</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-07-31T18:18:10.000Z" title="发表于 2023-07-31 18:18:10">2023-07-31</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/">碎碎念</a></span></div><div class="content">宝宝7月1日出生，眨眼间，宝宝已经满月了。 这一个月，宝宝从不到六斤，长到了7斤7两了。 每次看到她，就是一种可可爱爱。 宝宝的生活很简单，就是吃了睡，睡醒了就要找奶吃。然后吃饱喝足了就有时候露出满意的微笑。 当然这一个月也都比较辛苦。要半夜给孩子喂奶，换尿不湿。 还有给宝宝起名费了一番周折，老婆、我妈、我、弟弟弟妹都一块想了好几个名字，还找了一个算命先生给看看。 我还专门买了基本起名的书籍，看看如何计算五格三才这些。最终才确定下来名字。 希望宝宝能健健康康快快乐乐成长。  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2023/07/30/%E5%8F%88%E6%9D%A5%E6%88%90%E9%83%BD/" title="又来成都">又来成都</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-07-30T19:54:36.000Z" title="发表于 2023-07-30 19:54:36">2023-07-30</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%97%85%E9%80%94%E9%9A%8F%E6%83%B3/">旅途随想</a></span></div><div class="content">从毕业以后，我来过好几次成都了。 第一次是2017年底至2018年初，在成都呆了两个月。 周末闲暇之余，去了杜甫草堂、武侯祠、都江堰、宽窄巷子、锦里等，还去了文殊院、灵岩寺， 也在成都的剧院看了变脸等表演。 还在成都的小酒馆呆了一会。也在成都公园门口的地摊上感受了一次采耳。 算是成都的深度游玩了。 第二次是今年年初，来成都项目对接。当时来去匆匆，就晚上在魁星楼街吃了串串，然后去大冰的小屋听民谣到半夜。 第三次是7月份，这次是项目调试，在金堂县的一个镇上呆了几天，周末回到成都，到春熙路和太古里转了转。 感受这里的潮流。  </div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/">1</a><span class="page-number current">2</span><a class="page-number" href="/page/3/#content-inner">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/#content-inner">6</a><a class="extend next" rel="next" href="/page/3/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Michael Zhang</div><div class="author-info-description">记录生活, 工作总结</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">60</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">95</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">12</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>关注我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">记录生活，工作总结</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/23/create-agent/" title="Create Agent">Create Agent</a><time datetime="2026-04-23T22:24:08.000Z" title="发表于 2026-04-23 22:24:08">2026-04-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/19/%E6%97%A9%E5%B8%82/" title="早市">早市</a><time datetime="2026-04-19T22:31:46.000Z" title="发表于 2026-04-19 22:31:46">2026-04-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/19/LangChain-DeepAgents/" title="Deep Agents">Deep Agents</a><time datetime="2026-04-19T22:20:57.000Z" title="发表于 2026-04-19 22:20:57">2026-04-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/18/%E6%96%87%E5%8C%96%E7%94%9F%E6%B4%BB%E5%B9%BF%E5%9C%BA/" title="社区文化广场">社区文化广场</a><time datetime="2026-04-18T20:59:28.000Z" title="发表于 2026-04-18 20:59:28">2026-04-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/14/%E4%B8%8A%E6%B5%B7%E7%8E%AF%E5%8D%9A%E4%BC%9A/" title="上海环博会">上海环博会</a><time datetime="2026-04-14T22:01:17.000Z" title="发表于 2026-04-14 22:01:17">2026-04-14</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span><a class="card-more-btn" href="/categories/" title="查看更多">
-      <i class="fas fa-angle-right"></i></a></div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B9%90%E8%B0%B1/"><span class="card-category-list-name">乐谱</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B9%A6%E8%AF%84%E5%BD%B1%E8%AF%84/"><span class="card-category-list-name">书评影评</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"><span class="card-category-list-name">大模型</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%95%A3%E6%96%87%E9%9A%8F%E7%AC%94/"><span class="card-category-list-name">散文随笔</span><span class="card-category-list-count">11</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%97%85%E9%80%94%E9%9A%8F%E6%83%B3/"><span class="card-category-list-name">旅途随想</span><span class="card-category-list-count">7</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/"><span class="card-category-list-name">智慧水务</span><span class="card-category-list-count">3</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86/"><span class="card-category-list-name">污水处理</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%B5%81%E6%B0%B4%E8%B4%A6/"><span class="card-category-list-name">流水账</span><span class="card-category-list-count">3</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E8%B5%B5%E9%9B%B7/" style="font-size: 1.1em; color: #999">赵雷</a> <a href="/tags/%E4%B8%8A%E6%B5%B7/" style="font-size: 1.23em; color: #999ea6">上海</a> <a href="/tags/%E5%8C%97%E4%BA%AC/" style="font-size: 1.1em; color: #999">北京</a> <a href="/tags/%E9%95%BF%E6%B2%99/" style="font-size: 1.1em; color: #999">长沙</a> <a href="/tags/%E9%81%9B%E5%A8%83/" style="font-size: 1.1em; color: #999">遛娃</a> <a href="/tags/%E5%B9%BF%E8%A5%BF/" style="font-size: 1.1em; color: #999">广西</a> <a href="/tags/%E5%87%BA%E5%B7%AE/" style="font-size: 1.5em; color: #99a9bf">出差</a> <a href="/tags/%E5%B9%BF%E5%9C%BA/" style="font-size: 1.1em; color: #999">广场</a> <a href="/tags/%E6%97%A0%E9%94%A1/" style="font-size: 1.1em; color: #999">无锡</a> <a href="/tags/%E7%94%9F%E6%B4%BB/" style="font-size: 1.5em; color: #99a9bf">生活</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%8F%B0/" style="font-size: 1.1em; color: #999">数据中台</a> <a href="/tags/%E5%B7%9D%E6%BA%90/" style="font-size: 1.1em; color: #999">川源</a> <a href="/tags/%E5%90%89%E4%BB%96/" style="font-size: 1.1em; color: #999">吉他</a> <a href="/tags/%E7%BA%A2%E7%A3%A1%E4%BD%93%E8%82%B2%E9%A6%86/" style="font-size: 1.1em; color: #999">红磡体育馆</a> <a href="/tags/%E6%B7%B1%E5%9C%B3/" style="font-size: 1.37em; color: #99a4b2">深圳</a> <a href="/tags/%E5%B1%B1%E7%AB%B9/" style="font-size: 1.1em; color: #999">山竹</a> <a href="/tags/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6/" style="font-size: 1.23em; color: #999ea6">清华大学</a> <a href="/tags/%E5%8D%97%E5%AE%81/" style="font-size: 1.1em; color: #999">南宁</a> <a href="/tags/%E5%A4%A9%E6%96%87/" style="font-size: 1.1em; color: #999">天文</a> <a href="/tags/%E5%B7%A5%E4%BD%9C/" style="font-size: 1.1em; color: #999">工作</a> <a href="/tags/%E7%BD%97%E6%B9%96/" style="font-size: 1.1em; color: #999">罗湖</a> <a href="/tags/%E6%B0%B8%E5%98%89%E5%A4%A7%E5%B8%88/" style="font-size: 1.1em; color: #999">永嘉大师</a> <a href="/tags/monod/" style="font-size: 1.23em; color: #999ea6">monod</a> <a href="/tags/Exeter/" style="font-size: 1.23em; color: #999ea6">Exeter</a> <a href="/tags/LLM/" style="font-size: 1.1em; color: #999">LLM</a> <a href="/tags/%E5%A4%A7%E5%AD%A6/" style="font-size: 1.37em; color: #99a4b2">大学</a> <a href="/tags/%E6%96%B0%E5%B9%B4/" style="font-size: 1.23em; color: #999ea6">新年</a> <a href="/tags/%E7%BD%97%E5%A4%A7%E4%BD%91/" style="font-size: 1.1em; color: #999">罗大佑</a> <a href="/tags/%E6%94%BE%E5%81%87/" style="font-size: 1.1em; color: #999">放假</a> <a href="/tags/Amarantine/" style="font-size: 1.1em; color: #999">Amarantine</a> <a href="/tags/%E9%99%A4%E5%A4%95/" style="font-size: 1.1em; color: #999">除夕</a> <a href="/tags/%E6%81%A9%E9%9B%85/" style="font-size: 1.1em; color: #999">恩雅</a> <a href="/tags/%E5%A9%B4%E5%84%BF%E5%BA%8A/" style="font-size: 1.1em; color: #999">婴儿床</a> <a href="/tags/%E5%BF%97%E5%85%AC%E7%A6%85%E5%B8%88/" style="font-size: 1.1em; color: #999">志公禅师</a> <a href="/tags/%E8%AE%B8%E5%86%A0%E6%9D%B0/" style="font-size: 1.1em; color: #999">许冠杰</a> <a href="/tags/%E5%BD%B1%E8%AF%84/" style="font-size: 1.23em; color: #999ea6">影评</a> <a href="/tags/%E6%B1%A1%E6%B0%B4%E5%8E%82/" style="font-size: 1.1em; color: #999">污水厂</a> <a href="/tags/%E5%B9%BF%E5%B7%9E/" style="font-size: 1.1em; color: #999">广州</a> <a href="/tags/%E7%8E%AF%E5%8D%9A%E4%BC%9A/" style="font-size: 1.1em; color: #999">环博会</a> <a href="/tags/%E5%BC%80%E9%97%A8%E5%88%A9%E6%98%AF/" style="font-size: 1.1em; color: #999">开门利是</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/"
-            title="查看更多">
-            <i class="fas fa-angle-right"></i>
-          </a></div>
-  
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/04/">
-            <span class="card-archive-list-date">
-              四月 2026
-            </span>
-            <span class="card-archive-list-count">5</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/09/">
-            <span class="card-archive-list-date">
-              九月 2024
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/04/">
-            <span class="card-archive-list-date">
-              四月 2024
-            </span>
-            <span class="card-archive-list-count">3</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2023/09/">
-            <span class="card-archive-list-date">
-              九月 2023
-            </span>
-            <span class="card-archive-list-count">2</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2023/08/">
-            <span class="card-archive-list-date">
-              八月 2023
-            </span>
-            <span class="card-archive-list-count">6</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2023/07/">
-            <span class="card-archive-list-date">
-              七月 2023
-            </span>
-            <span class="card-archive-list-count">6</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2021/07/">
-            <span class="card-archive-list-date">
-              七月 2021
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2021/05/">
-            <span class="card-archive-list-date">
-              五月 2021
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-    </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">60</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-27T11:28:38.606Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Michael Zhang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+<!doctype html><html lang=zh-CN dir=ltr><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="记录生活，工作总结"><title>Page 2 - Mingkai's Blog</title><link rel=canonical href=https://mingkai.top/><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href=/scss/style.min.f0aee25b4d624cfdbdf7d95c6ba3ffb3cdee67a684cd630fc601f215d71f268f.css><meta property='og:title' content="Mingkai's Blog"><meta property='og:description' content="记录生活，工作总结"><meta property='og:url' content='https://mingkai.top/'><meta property='og:site_name' content="Mingkai's Blog"><meta property='og:type' content='website'><meta property='og:updated_time' content=' 2026-04-23T22:24:08+08:00 '><meta name=twitter:title content="Mingkai's Blog"><meta name=twitter:description content="记录生活，工作总结"><link rel=alternate type=application/rss+xml href=https://mingkai.top/index.xml><meta name=generator content="Hugo 0.173.1"></head><body><script>(function(){const e="StackColorScheme";localStorage.getItem(e)||localStorage.setItem(e,"auto")})()</script><script>(function(){const t="StackColorScheme",e=localStorage.getItem(t),n=window.matchMedia("(prefers-color-scheme: dark)").matches===!0;e=="dark"||e==="auto"&&n?document.documentElement.dataset.scheme="dark":document.documentElement.dataset.scheme="light"})()</script><div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky"><button class="hamburger hamburger--spin" type=button id=toggle-menu aria-label=切换菜单>
+<span class=hamburger-box><span class=hamburger-inner></span></span></button><header><div class=site-meta><h1 class=site-name><a href=/>Mingkai's Blog</a></h1><h2 class=site-description>记录生活，工作总结</h2></div></header><ol class=menu-social><li><a href=https://github.com/zhangmingkai2017 title=GitHub rel=me><svg class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3.0 00-6.2.0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li></ol><ol class=menu id=main-menu><li class=current><a href=/><svg class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><polyline points="5 12 3 12 12 3 21 12 19 12"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+<span>首页</span></a></li><li><a href=/archives/><svg class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="3" y="4" width="18" height="4" rx="2"/><path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+<span>归档</span></a></li><li><a href=/search/><svg class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+<span>搜索</span></a></li><li><a href=/index.xml><svg class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="5" cy="19" r="1"/><path d="M4 4a16 16 0 0116 16"/><path d="M4 11a9 9 0 019 9"/></svg>
+<span>RSS</span></a></li><li class=menu-bottom-section><ol class=menu><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><form action=/search/ class="search-form widget"><p><label>搜索</label>
+<input name=keyword required placeholder=输入关键词...>
+<button title=搜索>
+<svg class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg></button></p></form><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M9.828 9.172a4 4 0 100 5.656A10 10 0 0012 12a10 10 0 012.172-2.828 4 4 0 110 5.656A10 10 0 0112 12 10 10 0 009.828 9.172"/></svg></div><h2 class="widget-title section-title"><a href=/archives/>归档</a></h2><div class=widget-archive--list><div class=archives-year><a href=/archives/#2026><span class=year>2026</span>
+<span class=count>5</span></a></div><div class=archives-year><a href=/archives/#2024><span class=year>2024</span>
+<span class=count>4</span></a></div><div class=archives-year><a href=/archives/#2023><span class=year>2023</span>
+<span class=count>14</span></a></div><div class=archives-year><a href=/archives/#2021><span class=year>2021</span>
+<span class=count>2</span></a></div><div class=archives-year><a href=/archives/#2018><span class=year>2018</span>
+<span class=count>18</span></a></div><div class=archives-year><a href=/archives/#2017><span class=year>2017</span>
+<span class=count>2</span></a></div><div class=archives-year><a href=/archives/#2016><span class=year>更多</span></a></div></div></section><section class="widget tagCloud"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title"><a href=/categories/>分类</a></h2><div class=tagCloud-tags><a href=/categories/%E7%94%9F%E6%B4%BB%E6%84%8F%E8%B6%A3/>生活意趣
+</a><a href=/categories/%E6%95%A3%E6%96%87%E9%9A%8F%E7%AC%94/>散文随笔
+</a><a href=/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/>碎碎念
+</a><a href=/categories/%E6%97%85%E9%80%94%E9%9A%8F%E6%83%B3/>旅途随想
+</a><a href=/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/>智慧水务
+</a><a href=/categories/%E6%B5%81%E6%B0%B4%E8%B4%A6/>流水账
+</a><a href=/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E6%83%B3/>音乐随想
+</a><a href=/categories/%E4%B9%A6%E8%AF%84%E5%BD%B1%E8%AF%84/>书评影评
+</a><a href=/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/>大模型
+</a><a href=/categories/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86/>污水处理
+</a><a href=/categories/%E7%A6%85%E5%AE%97%E4%BD%9B%E6%B3%95/>禅宗佛法
+</a><a href=/categories/%E4%B9%90%E8%B0%B1/>乐谱</a></div></section><section class="widget tagCloud"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg></div><h2 class="widget-title section-title"><a href=/tags/>标签云</a></h2><div class=tagCloud-tags><a href=/tags/%E5%87%BA%E5%B7%AE/>出差
+</a><a href=/tags/%E7%94%9F%E6%B4%BB/>生活
+</a><a href=/tags/%E6%97%85%E6%B8%B8/>旅游
+</a><a href=/tags/%E8%8B%B1%E5%9B%BD/>英国
+</a><a href=/tags/%E5%A4%A7%E5%AD%A6/>大学
+</a><a href=/tags/%E5%AE%BF%E8%88%8D/>宿舍
+</a><a href=/tags/%E6%B7%B1%E5%9C%B3/>深圳
+</a><a href=/tags/Deep-Agents/>Deep Agents
+</a><a href=/tags/Exeter/>Exeter
+</a><a href=/tags/LangChain/>LangChain
+</a><a href=/tags/monod/>Monod
+</a><a href=/tags/%E4%B8%8A%E6%B5%B7/>上海
+</a><a href=/tags/%E5%AE%9D%E5%AE%9D/>宝宝
+</a><a href=/tags/%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93/>工作总结
+</a><a href=/tags/%E5%BD%B1%E8%AF%84/>影评
+</a><a href=/tags/%E6%88%90%E9%83%BD/>成都
+</a><a href=/tags/%E6%96%B0%E5%B9%B4/>新年
+</a><a href=/tags/%E6%99%9A%E9%9C%9E/>晚霞
+</a><a href=/tags/%E6%A8%A1%E6%8B%9F%E4%BB%BF%E7%9C%9F/>模拟仿真
+</a><a href=/tags/%E6%B1%9F%E8%A5%BF/>江西</a></div></section></aside><main class="main full-width"><section class=article-list><article class=has-image><header class=article-header><div class=article-image><a href=/2023/09/10/%E7%BB%93%E5%A9%9A%E4%B8%80%E5%91%A8%E5%B9%B4/><img alt="Featured image of post 结婚一周年" height=409 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/09/10/%E7%BB%93%E5%A9%9A%E4%B8%80%E5%91%A8%E5%B9%B4/%E8%9B%8B%E7%B3%95_hu_bb5726b9de054357.jpg width=307></a></div><div class=article-details><header class=article-category><a href=/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/ style=background-color:#c6beef;color:#170f3d>碎碎念</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/09/10/%E7%BB%93%E5%A9%9A%E4%B8%80%E5%91%A8%E5%B9%B4/>结婚一周年</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-09-10T22:01:49+08:00>2023-09-10</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E7%94%9F%E6%B4%BB/ class=link>生活</a>
+<a href=/tags/%E7%BB%93%E5%A9%9A/ class=link>结婚</a></div></footer></div></header></article><article class=has-image><header class=article-header><div class=article-image><a href=/2023/08/19/%E9%95%BF%E6%B2%99%E5%87%BA%E5%B7%AE/><img alt="Featured image of post 长沙出差" height=307 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/08/19/%E9%95%BF%E6%B2%99%E5%87%BA%E5%B7%AE/%E6%B9%98%E6%B1%9F_hu_3102e11726f0ef4d.jpg width=409></a></div><div class=article-details><header class=article-category><a href=/categories/%E6%97%85%E9%80%94%E9%9A%8F%E6%83%B3/ style=background-color:#bedbef;color:#0f2b3d>旅途随想</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/19/%E9%95%BF%E6%B2%99%E5%87%BA%E5%B7%AE/>长沙出差</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-19T22:11:20+08:00>2023-08-19</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E9%95%BF%E6%B2%99/ class=link>长沙</a>
+<a href=/tags/%E5%87%BA%E5%B7%AE/ class=link>出差</a></div></footer></div></header></article><article><header class=article-header><div class=article-details><header class=article-category><a href=/categories/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86/ style=background-color:#c3efbe;color:#153d0f>污水处理</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/13/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86Lawrence-McCarty%E6%96%B9%E7%A8%8B/>污水处理Lawrence-McCarty方程</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-13T10:40:14+08:00>2023-08-13</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 2 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/monod/ class=link>Monod</a>
+<a href=/tags/%E6%A8%A1%E6%8B%9F%E4%BB%BF%E7%9C%9F/ class=link>模拟仿真</a></div></footer></div></header></article><article><header class=article-header><div class=article-details><header class=article-category><a href=/categories/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86/ style=background-color:#c3efbe;color:#153d0f>污水处理</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/12/%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86monod%E6%96%B9%E7%A8%8B/>污水处理monod方程</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-12T11:03:56+08:00>2023-08-12</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/monod/ class=link>Monod</a>
+<a href=/tags/%E6%A8%A1%E6%8B%9F%E4%BB%BF%E7%9C%9F/ class=link>模拟仿真</a></div></footer></div></header></article><article class=has-image><header class=article-header><div class=article-image><a href=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/><img alt="Featured image of post 智慧水务漫谈（三）" height=367 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png srcset="/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_efe71008748e1eca.png 800w, /2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE_hu_7544009dd9c74d7.png 1219w" width=1219></a></div><div class=article-details><header class=article-category><a href=/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/ style=background-color:#beefbe;color:#0f3d0f>智慧水务</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/10/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88-%E4%B8%89/>智慧水务漫谈（三）</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-10T22:23:35+08:00>2023-08-10</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 2 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%8F%B0/ class=link>数据中台</a>
+<a href=/tags/%E7%89%A9%E8%81%94%E7%BD%91/ class=link>物联网</a></div></footer></div></header></article><article><header class=article-header><div class=article-details><header class=article-category><a href=/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/ style=background-color:#beefbe;color:#0f3d0f>智慧水务</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/05/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%BA%8C%EF%BC%89/>智慧水务漫谈（二）</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-05T07:39:26+08:00>2023-08-05</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 2 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93/ class=link>工作总结</a>
+<a href=/tags/%E7%9B%91%E6%B5%8B/ class=link>监测</a></div></footer></div></header></article><article class=has-image><header class=article-header><div class=article-image><a href=/2023/08/01/%E5%8C%97%E4%BA%AC%E5%A4%A7%E9%9B%A8/><img alt="Featured image of post 北京大雨" height=409 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/08/01/%E5%8C%97%E4%BA%AC%E5%A4%A7%E9%9B%A8/%E5%A4%A7%E9%9B%A8_hu_581bcbe65c14c60a.jpg width=307></a></div><div class=article-details><header class=article-category><a href=/categories/%E6%B5%81%E6%B0%B4%E8%B4%A6/ style=background-color:#efebbe;color:#3d390f>流水账</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/08/01/%E5%8C%97%E4%BA%AC%E5%A4%A7%E9%9B%A8/>北京大雨</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-08-01T12:54:16+08:00>2023-08-01</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E5%A4%A7%E9%9B%A8/ class=link>大雨</a>
+<a href=/tags/%E5%8C%97%E4%BA%AC/ class=link>北京</a></div></footer></div></header></article><article class=has-image><header class=article-header><div class=article-image><a href=/2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/><img alt="Featured image of post 智慧水务漫谈（一）" height=3508 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1_hu_c2bf3e24bb6138d5.png srcset="/2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1_hu_5ed93394f56a9b7f.png 800w, /2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1_hu_195da8de0c1c2a8f.png 1600w, /2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1_hu_ed94d24a9094fd78.png 2400w, /2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1_hu_c2bf3e24bb6138d5.png 2483w" width=2483></a></div><div class=article-details><header class=article-category><a href=/categories/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1/ style=background-color:#beefbe;color:#0f3d0f>智慧水务</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/07/31/%E6%99%BA%E6%85%A7%E6%B0%B4%E5%8A%A1%E6%BC%AB%E8%B0%88%EF%BC%88%E4%B8%80%EF%BC%89/>智慧水务漫谈（一）</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-07-31T22:16:31+08:00>2023-07-31</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93/ class=link>工作总结</a>
+<a href=/tags/%E9%9A%8F%E6%83%B3/ class=link>随想</a></div></footer></div></header></article><article class=has-image><header class=article-header><div class=article-image><a href=/2023/07/31/%E5%AE%9D%E5%AE%9D%E6%BB%A1%E6%9C%88%E7%85%A7/><img alt="Featured image of post 宝宝满月照" height=576 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/07/31/%E5%AE%9D%E5%AE%9D%E6%BB%A1%E6%9C%88%E7%85%A7/%E6%BB%A1%E6%9C%88_hu_8faf30ef61ba6b89.jpg width=384></a></div><div class=article-details><header class=article-category><a href=/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/ style=background-color:#c6beef;color:#170f3d>碎碎念</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/07/31/%E5%AE%9D%E5%AE%9D%E6%BB%A1%E6%9C%88%E7%85%A7/>宝宝满月照</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-07-31T18:18:10+08:00>2023-07-31</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E5%AE%9D%E5%AE%9D/ class=link>宝宝</a>
+<a href=/tags/%E6%BB%A1%E6%9C%88/ class=link>满月</a></div></footer></div></header></article><article class=has-image><header class=article-header><div class=article-image><a href=/2023/07/30/%E5%8F%88%E6%9D%A5%E6%88%90%E9%83%BD/><img alt="Featured image of post 又来成都" height=409 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/2023/07/30/%E5%8F%88%E6%9D%A5%E6%88%90%E9%83%BD/%E6%98%A5%E7%86%99%E8%B7%AF_hu_51ade7880f4dab34.jpg width=307></a></div><div class=article-details><header class=article-category><a href=/categories/%E6%97%85%E9%80%94%E9%9A%8F%E6%83%B3/ style=background-color:#bedbef;color:#0f2b3d>旅途随想</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/2023/07/30/%E5%8F%88%E6%9D%A5%E6%88%90%E9%83%BD/>又来成都</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2023-07-30T19:54:36+08:00>2023-07-30</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 1 分钟</time></div><div class="article-tags inline-meta"><svg class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11 3l9 9a1.5 1.5.0 010 2l-6 6a1.5 1.5.0 01-2 0L3 11V7a4 4 0 014-4h4"/><circle cx="9" cy="9" r="2"/></svg>
+<a href=/tags/%E6%88%90%E9%83%BD/ class=link>成都</a>
+<a href=/tags/%E6%97%85%E6%B8%B8/ class=link>旅游</a>
+<a href=/tags/%E5%87%BA%E5%B7%AE/ class=link>出差</a></div></footer></div></header></article></section><nav class=pagination role=navigation aria-label=pagination data-total=6 data-first-url=/ data-format-url=/page/2/><a class=page-link href=/ aria-label="Previous page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6 6 6"/></svg>
+</a><a class=page-link aria-label="Page 1" href=/>1
+</a><a class="page-link current" aria-current=page href=/page/2/ aria-label="Page 2">2
+</a><a class=page-link href=/page/3/ aria-label="Page 3">3
+</a><a class="page-link hide-on-mobile" href=/page/4/ aria-label="Page 4">4
+</a><button type=button class="page-link pagination-link pagination-jump-trigger" aria-label=跳转到页码>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-dots"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12m-1 0a1 1 0 102 0 1 1 0 10-2 0"/><path d="M12 12m-1 0a1 1 0 102 0 1 1 0 10-2 0"/><path d="M19 12m-1 0a1 1 0 102 0 1 1 0 10-2 0"/></svg>
+</button><a class=page-link href=/page/6/ aria-label="Page 6">
+6
+</a><a class=page-link href=/page/3/ aria-label="Next page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6-6 6"/></svg></a></nav><dialog id=pagination-jump-dialog aria-labelledby=pagination-jump-title><form method=dialog class=pagination-jump-form><header><label id=pagination-jump-title class=title for=pagination-jump-input>跳转到页码
+</label><span class=subtitle>(1 - 6)</span></header><div class=pagination-jump-input-group><input type=number id=pagination-jump-input min=1 max=6 autofocus autocomplete=off required>
+<button type=submit class="btn btn-primary">
+跳转</button></div><div class=pagination-jump-hint><kbd>Enter</kbd>
+<span>按 Enter 键跳转</span></div></form></dialog><footer class=site-footer><section class=copyright>&copy;
+2013 -
+2026 Mingkai's Blog</section><section class=powerby>Mingkai's Blog<br>使用 <a href=https://gohugo.io/ target=_blank rel=noopener>Hugo</a> 构建<br>主题 <b><a href=https://github.com/CaiJimmy/hugo-theme-stack target=_blank rel=noopener data-version=4.0.4>Stack</a></b> 由 <a href=https://jimmycai.com target=_blank rel=noopener>Jimmy</a> 设计</section></footer></main></div><script type=text/javascript src=/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js defer></script></body></html>
