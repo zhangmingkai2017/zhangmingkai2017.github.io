@@ -1,4 +1,6 @@
-# dir 不需要提交的目录
-/node_modules
+# 构建产物与本地缓存
 public/
+resources/
+.hugo_build.lock
+/node_modules
 db.json
